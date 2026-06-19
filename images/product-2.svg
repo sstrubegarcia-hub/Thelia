@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" rx="60" fill="#13110F"/>
+  <rect x="240" y="200" width="720" height="500" rx="50" fill="#272523"/>
+  <path d="M390 230h420v380H390z" fill="#312E2B" stroke="#D2AB6B" stroke-width="16"/>
+  <ellipse cx="600" cy="520" rx="240" ry="110" fill="rgba(210, 171, 107, 0.18)"/>
+  <path d="M520 520c40-68 120-68 160 0" stroke="#D2AB6B" stroke-width="16" stroke-linecap="round"/>
+  <text x="600" y="780" fill="#D2AB6B" font-family="sans-serif" font-size="72" font-weight="700" text-anchor="middle">Luxury</text>
+</svg>

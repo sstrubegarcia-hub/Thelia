@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thelia Crochet Boutique</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">Thelia</span>
+        <span class="brand-text">Luxury Crochet Bags</span>
+      </div>
+      <nav class="site-nav">
+        <a href="#hero">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Handcrafted Luxury</p>
+          <h1>Elegant Crochet Bags for the Modern Collector</h1>
+          <p>Discover premium handmade bags with refined textures, soft stitches, and couture finishes. Perfect for gifting or adding a polished statement to every outfit.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shop">Shop the Collection</a>
+            <a class="button button-secondary" href="#contact">Custom Orders</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="images/product-1.svg" alt="Luxurious beige crochet bag" />
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="product-section">
+        <div class="section-header">
+          <p class="eyebrow">Featured Collection</p>
+          <h2>Timeless Bags in Soft Neutrals</h2>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-product-name="Champagne Clutch" data-product-price="68">
+            <img src="images/product-1.svg" alt="Thelia Champagne Clutch" />
+            <div class="product-copy">
+              <h3>Champagne Clutch</h3>
+              <p>Soft ivory yarn, shimmering gold accents, and a refined silhouette.</p>
+              <div class="price-actions">
+                <span class="price">$68</span>
+                <button type="button" class="button button-checkout">Checkout</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-name="Midnight Pearl Tote" data-product-price="82">
+            <img src="images/product-2.svg" alt="Thelia Midnight Pearl Tote" />
+            <div class="product-copy">
+              <h3>Midnight Pearl Tote</h3>
+              <p>Deep black weave with pearl details for a dramatic evening look.</p>
+              <div class="price-actions">
+                <span class="price">$82</span>
+                <button type="button" class="button button-checkout">Checkout</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-name="Rose Gold Crossbody" data-product-price="74">
+            <img src="images/product-3.svg" alt="Thelia Rose Gold Crossbody" />
+            <div class="product-copy">
+              <h3>Rose Gold Crossbody</h3>
+              <p>Compact elegance with a subtle shimmer and luxe chain strap.</p>
+              <div class="price-actions">
+                <span class="price">$74</span>
+                <button type="button" class="button button-checkout">Checkout</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-name="Velvet Bloom Shoulder Bag" data-product-price="96">
+            <img src="images/product-4.svg" alt="Thelia Velvet Bloom Shoulder Bag" />
+            <div class="product-copy">
+              <h3>Velvet Bloom Shoulder Bag</h3>
+              <p>Statement size with a plush texture and sophisticated gold hardware.</p>
+              <div class="price-actions">
+                <span class="price">$96</span>
+                <button type="button" class="button button-checkout">Checkout</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="accent-section">
+        <div class="accent-copy">
+          <p class="eyebrow">Boutique Craftsmanship</p>
+          <h2>Every bag is thoughtfully made by hand.</h2>
+          <p>At Thelia, each piece is designed with luxurious details, premium yarns, and a passion for refined accessories. Your bag becomes an heirloom knit with elegance and intentional care.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="contact-card">
+          <h2>Ready to order or personalize your bag?</h2>
+          <p>Send a message to book your custom order, request new colors, or ask about available stock.</p>
+          <a class="button button-primary" href="mailto:hello@theliacrochet.com?subject=Custom%20Bag%20Inquiry">Email Hello</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Thelia Crochet Boutique. Handmade luxury crochet bags crafted with heart.</p>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModal" aria-label="Close checkout form">×</button>
+      <div class="modal-content">
+        <h2>Secure Checkout</h2>
+        <p class="modal-subtitle">Complete your order and we'll follow up to finalize shipping.</p>
+        <form id="checkoutForm">
+          <input type="hidden" id="productName" name="productName" value="" />
+          <div class="form-row">
+            <label for="selectedProduct">Product</label>
+            <input id="selectedProduct" type="text" readonly />
+          </div>
+          <div class="form-row">
+            <label for="selectedPrice">Price</label>
+            <input id="selectedPrice" type="text" readonly />
+          </div>
+          <div class="form-row">
+            <label for="customerName">Name</label>
+            <input id="customerName" name="customerName" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="form-row">
+            <label for="customerEmail">Email</label>
+            <input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="orderNotes">Notes</label>
+            <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Color, style, or personalization requests"></textarea>
+          </div>
+          <button type="submit" class="button button-primary">Place Order</button>
+          <p class="form-message" id="formMessage"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

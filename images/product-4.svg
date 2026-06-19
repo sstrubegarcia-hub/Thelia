@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" rx="60" fill="#15120F"/>
+  <rect x="220" y="200" width="760" height="480" rx="60" fill="#2B2723"/>
+  <path d="M340 260h520v320H340z" fill="#3C3833" stroke="#D2AB6B" stroke-width="18"/>
+  <path d="M420 340h360v140H420z" fill="rgba(210, 171, 107, 0.08)"/>
+  <circle cx="600" cy="520" r="110" fill="rgba(210, 171, 107, 0.14)"/>
+  <text x="600" y="780" fill="#D2AB6B" font-family="sans-serif" font-size="72" font-weight="700" text-anchor="middle">Bespoke</text>
+</svg>
