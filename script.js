@@ -4,19 +4,44 @@ const closeCartButton = document.getElementById('closeCart');
 const continueShoppingButton = document.getElementById('continueShopping');
 const cartModal = document.getElementById('cartModal');
 const cartItemsContainer = document.getElementById('cartItems');
+const cartSubtotalElement = document.getElementById('cartSubtotal');
+const cartTaxElement = document.getElementById('cartTax');
+const cartShippingElement = document.getElementById('cartShipping');
 const cartTotalElement = document.getElementById('cartTotal');
 const cartCountElement = document.getElementById('cartCount');
 const cartCheckoutButton = document.getElementById('cartCheckoutButton');
 
 let cart = [];
+const TAX_RATE = 0.08;
+const SHIPPING_RATE = 15;
+const FREE_SHIPPING_THRESHOLD = 200;
+
+function calculateSubtotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function calculateTax(subtotal) {
+  return subtotal * TAX_RATE;
+}
+
+function calculateShipping(subtotal) {
+  return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_RATE;
+}
 
 function updateCartCount() {
   const count = cart.reduce((total, item) => total + item.quantity, 0);
   cartCountElement.textContent = count;
 }
 
-function updateCartTotal() {
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+function updateCartSummary() {
+  const subtotal = calculateSubtotal();
+  const tax = calculateTax(subtotal);
+  const shipping = calculateShipping(subtotal);
+  const total = subtotal + tax + shipping;
+
+  cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+  cartTaxElement.textContent = `$${tax.toFixed(2)}`;
+  cartShippingElement.textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
   cartTotalElement.textContent = `$${total.toFixed(2)}`;
 }
 
@@ -25,6 +50,7 @@ function renderCartItems() {
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = '<div class="empty-cart">Your cart is currently empty.</div>';
     cartCheckoutButton.disabled = true;
+    updateCartSummary();
     return;
   }
 
@@ -49,6 +75,7 @@ function renderCartItems() {
     });
     cartItemsContainer.appendChild(itemElement);
   });
+  updateCartSummary();
 }
 
 function addItemToCart(name, price) {
@@ -59,14 +86,12 @@ function addItemToCart(name, price) {
     cart.push({ name, price, quantity: 1 });
   }
   updateCartCount();
-  updateCartTotal();
   renderCartItems();
 }
 
 function removeFromCart(name) {
   cart = cart.filter(item => item.name !== name);
   updateCartCount();
-  updateCartTotal();
   renderCartItems();
 }
 
@@ -102,9 +127,12 @@ cartCheckoutButton.addEventListener('click', () => {
   if (cart.length === 0) {
     return;
   }
-  alert('Thank you for shopping with Thelia! Please contact hello@theliacrochet.com to complete your order.');
+  const subtotal = calculateSubtotal();
+  const tax = calculateTax(subtotal);
+  const shipping = calculateShipping(subtotal);
+  const total = subtotal + tax + shipping;
+  alert(`Order summary:\nSubtotal: $${subtotal.toFixed(2)}\nTax: $${tax.toFixed(2)}\nShipping: ${shipping === 0 ? 'Free' : `$'${shipping.toFixed(2)}`}`\nTotal: $${total.toFixed(2)}\n\nPlease contact hello@theliacrochet.com to complete your purchase.`);
 });
 
 updateCartCount();
-updateCartTotal();
 renderCartItems();

@@ -136,8 +136,22 @@
         <h2>Your Cart</h2>
         <div id="cartItems" class="cart-items"></div>
         <div class="cart-summary">
-          <span>Total</span>
-          <span id="cartTotal">$0.00</span>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <span id="cartTax">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="cartShipping">$15.00</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
         </div>
         <div class="cart-actions">
           <button type="button" class="button button-secondary" id="continueShopping">Continue Shopping</button>
