@@ -12,7 +12,7 @@ const cartCountElement = document.getElementById('cartCount');
 const cartCheckoutButton = document.getElementById('cartCheckoutButton');
 
 let cart = [];
-const TAX_RATE = 0.08;
+const TAX_RATE = 0.13;
 const SHIPPING_RATE = 15;
 const FREE_SHIPPING_THRESHOLD = 200;
 
