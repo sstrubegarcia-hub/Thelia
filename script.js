@@ -1,57 +1,110 @@
-const checkoutButtons = document.querySelectorAll('.button-checkout');
-const modalOverlay = document.getElementById('checkoutModal');
-const closeModalButton = document.getElementById('closeModal');
-const productNameInput = document.getElementById('productName');
-const selectedProduct = document.getElementById('selectedProduct');
-const selectedPrice = document.getElementById('selectedPrice');
-const checkoutForm = document.getElementById('checkoutForm');
-const formMessage = document.getElementById('formMessage');
+const addToCartButtons = document.querySelectorAll('.button-add-cart');
+const openCartButton = document.getElementById('openCart');
+const closeCartButton = document.getElementById('closeCart');
+const continueShoppingButton = document.getElementById('continueShopping');
+const cartModal = document.getElementById('cartModal');
+const cartItemsContainer = document.getElementById('cartItems');
+const cartTotalElement = document.getElementById('cartTotal');
+const cartCountElement = document.getElementById('cartCount');
+const cartCheckoutButton = document.getElementById('cartCheckoutButton');
 
-function openCheckoutModal(name, price) {
-  productNameInput.value = name;
-  selectedProduct.value = name;
-  selectedPrice.value = `$${price}`;
-  formMessage.textContent = '';
-  modalOverlay.classList.add('open');
-  modalOverlay.setAttribute('aria-hidden', 'false');
+let cart = [];
+
+function updateCartCount() {
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  cartCountElement.textContent = count;
 }
 
-function closeCheckoutModal() {
-  modalOverlay.classList.remove('open');
-  modalOverlay.setAttribute('aria-hidden', 'true');
+function updateCartTotal() {
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  cartTotalElement.textContent = `$${total.toFixed(2)}`;
 }
 
-checkoutButtons.forEach(button => {
+function renderCartItems() {
+  cartItemsContainer.innerHTML = '';
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = '<div class="empty-cart">Your cart is currently empty.</div>';
+    cartCheckoutButton.disabled = true;
+    return;
+  }
+
+  cartCheckoutButton.disabled = false;
+  cart.forEach(item => {
+    const itemElement = document.createElement('div');
+    itemElement.className = 'cart-item';
+    itemElement.innerHTML = `
+      <div class="cart-item-row">
+        <span class="cart-item-name">${item.name}</span>
+        <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+      </div>
+      <div class="cart-item-actions">
+        <span class="cart-item-meta">Qty: ${item.quantity}</span>
+        <button class="button button-remove" type="button" data-product="${item.name}">Remove</button>
+      </div>
+    `;
+
+    const removeButton = itemElement.querySelector('.button-remove');
+    removeButton.addEventListener('click', () => {
+      removeFromCart(item.name);
+    });
+    cartItemsContainer.appendChild(itemElement);
+  });
+}
+
+function addItemToCart(name, price) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ name, price, quantity: 1 });
+  }
+  updateCartCount();
+  updateCartTotal();
+  renderCartItems();
+}
+
+function removeFromCart(name) {
+  cart = cart.filter(item => item.name !== name);
+  updateCartCount();
+  updateCartTotal();
+  renderCartItems();
+}
+
+function openCart() {
+  cartModal.classList.add('open');
+  cartModal.setAttribute('aria-hidden', 'false');
+  renderCartItems();
+}
+
+function closeCart() {
+  cartModal.classList.remove('open');
+  cartModal.setAttribute('aria-hidden', 'true');
+}
+
+addToCartButtons.forEach(button => {
   button.addEventListener('click', () => {
     const card = button.closest('.product-card');
     const name = card.dataset.productName;
-    const price = card.dataset.productPrice;
-    openCheckoutModal(name, price);
+    const price = Number(card.dataset.productPrice);
+    addItemToCart(name, price);
   });
 });
 
-closeModalButton.addEventListener('click', closeCheckoutModal);
-modalOverlay.addEventListener('click', event => {
-  if (event.target === modalOverlay) {
-    closeCheckoutModal();
+openCartButton.addEventListener('click', openCart);
+closeCartButton.addEventListener('click', closeCart);
+continueShoppingButton.addEventListener('click', closeCart);
+cartModal.addEventListener('click', event => {
+  if (event.target === cartModal) {
+    closeCart();
   }
 });
-
-checkoutForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const customerName = checkoutForm.customerName.value.trim();
-  const customerEmail = checkoutForm.customerEmail.value.trim();
-  if (!customerName || !customerEmail) {
-    formMessage.textContent = 'Please enter your name and email to continue.';
+cartCheckoutButton.addEventListener('click', () => {
+  if (cart.length === 0) {
     return;
   }
-  formMessage.textContent = 'Thank you! Your request has been submitted. We will contact you soon to complete your purchase.';
-  checkoutForm.querySelector('button[type="submit"]').disabled = true;
-  checkoutForm.reset();
-  selectedProduct.value = '';
-  selectedPrice.value = '';
-  setTimeout(() => {
-    checkoutForm.querySelector('button[type="submit"]').disabled = false;
-    closeCheckoutModal();
-  }, 2200);
+  alert('Thank you for shopping with Thelia! Please contact hello@theliacrochet.com to complete your order.');
 });
+
+updateCartCount();
+updateCartTotal();
+renderCartItems();

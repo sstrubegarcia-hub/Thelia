@@ -13,15 +13,23 @@
   <div class="page-shell">
     <header class="site-header">
       <div class="brand">
-        <span class="brand-mark">Thelia</span>
-        <span class="brand-text">Luxury Crochet Bags</span>
+        <img src="images/logo.svg" alt="Thelia logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-labels">
+          <span class="brand-mark">Thelia</span>
+          <span class="brand-text">Luxury Crochet Bags</span>
+        </div>
       </div>
-      <nav class="site-nav">
-        <a href="#hero">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="header-actions">
+        <nav class="site-nav">
+          <a href="#hero">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="openCart" class="button button-secondary cart-toggle" type="button">
+          Cart <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -56,7 +64,7 @@
               <p>Soft ivory yarn, shimmering gold accents, and a refined silhouette.</p>
               <div class="price-actions">
                 <span class="price">$68</span>
-                <button type="button" class="button button-checkout">Checkout</button>
+                <button type="button" class="button button-add-cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -68,7 +76,7 @@
               <p>Deep black weave with pearl details for a dramatic evening look.</p>
               <div class="price-actions">
                 <span class="price">$82</span>
-                <button type="button" class="button button-checkout">Checkout</button>
+                <button type="button" class="button button-add-cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -80,7 +88,7 @@
               <p>Compact elegance with a subtle shimmer and luxe chain strap.</p>
               <div class="price-actions">
                 <span class="price">$74</span>
-                <button type="button" class="button button-checkout">Checkout</button>
+                <button type="button" class="button button-add-cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -92,7 +100,7 @@
               <p>Statement size with a plush texture and sophisticated gold hardware.</p>
               <div class="price-actions">
                 <span class="price">$96</span>
-                <button type="button" class="button button-checkout">Checkout</button>
+                <button type="button" class="button button-add-cart">Add to Cart</button>
               </div>
             </div>
           </article>
@@ -121,37 +129,20 @@
     </footer>
   </div>
 
-  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeModal" aria-label="Close checkout form">×</button>
-      <div class="modal-content">
-        <h2>Secure Checkout</h2>
-        <p class="modal-subtitle">Complete your order and we'll follow up to finalize shipping.</p>
-        <form id="checkoutForm">
-          <input type="hidden" id="productName" name="productName" value="" />
-          <div class="form-row">
-            <label for="selectedProduct">Product</label>
-            <input id="selectedProduct" type="text" readonly />
-          </div>
-          <div class="form-row">
-            <label for="selectedPrice">Price</label>
-            <input id="selectedPrice" type="text" readonly />
-          </div>
-          <div class="form-row">
-            <label for="customerName">Name</label>
-            <input id="customerName" name="customerName" type="text" placeholder="Your full name" required />
-          </div>
-          <div class="form-row">
-            <label for="customerEmail">Email</label>
-            <input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com" required />
-          </div>
-          <div class="form-row">
-            <label for="orderNotes">Notes</label>
-            <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Color, style, or personalization requests"></textarea>
-          </div>
-          <button type="submit" class="button button-primary">Place Order</button>
-          <p class="form-message" id="formMessage"></p>
-        </form>
+  <div class="modal-overlay" id="cartModal" aria-hidden="true">
+    <div class="modal-panel cart-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeCart" aria-label="Close cart">×</button>
+      <div class="cart-content">
+        <h2>Your Cart</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="button button-secondary" id="continueShopping">Continue Shopping</button>
+          <button type="button" class="button button-primary" id="cartCheckoutButton">Checkout</button>
+        </div>
       </div>
     </div>
   </div>
