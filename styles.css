@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --bg: #080702;
-  --surface: #14110f;
+  --bg: #000000;
+  --surface: #111111;
   --surface-soft: rgba(255, 255, 255, 0.05);
-  --text: #f7f1e9;
-  --muted: #b8a88e;
-  --accent: #d2ab6b;
-  --accent-dark: #b68f4f;
-  --border: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.75);
+  --accent: #ffffff;
+  --accent-dark: #d2ab6b;
+  --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
 
@@ -18,8 +18,8 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  background: radial-gradient(circle at top, rgba(210, 171, 107, 0.12), transparent 35%),
-    linear-gradient(180deg, #080702 0%, #0f0d0b 100%);
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 25%),
+    linear-gradient(180deg, #000000 0%, #090909 100%);
   color: var(--text);
   font-family: 'Montserrat', system-ui, sans-serif;
 }
@@ -46,8 +46,8 @@ img {
   align-items: center;
   padding: 1.4rem 2rem;
   backdrop-filter: blur(18px);
-  background: rgba(8, 7, 2, 0.70);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brand {
@@ -187,18 +187,20 @@ img {
 }
 
 .button-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #111;
+  background: #ffffff;
+  color: #111111;
   padding: 0.95rem 1.8rem;
   border-radius: 999px;
   font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .button-secondary {
   color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.20);
   padding: 0.95rem 1.8rem;
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .hero-visual {
@@ -211,7 +213,7 @@ img {
   overflow: hidden;
   border-radius: 32px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow);
 }
 
@@ -243,8 +245,8 @@ img {
   border-radius: 28px;
   padding: 1.3rem;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
 .product-card img {
@@ -281,9 +283,9 @@ img {
 .button-checkout {
   padding: 0.9rem 1.4rem;
   border-radius: 999px;
-  background: rgba(210, 171, 107, 0.18);
-  color: var(--text);
-  border: 1px solid rgba(210, 171, 107, 0.35);
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .cart-panel {
@@ -375,10 +377,10 @@ img {
 .accent-copy {
   display: grid;
   gap: 1.3rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   padding: 3rem;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow);
 }
 
